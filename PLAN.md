@@ -1,6 +1,6 @@
 # PawFinder - Development Plan
 
-## Current Milestone: 7: Database Isolation & Migrations (Neon + Drizzle)
+## Current Milestone: 8: Testing (Playwright)
 
 ### Milestone 0: UI-Only Prototype (Completed)
 
@@ -103,10 +103,10 @@
 
 ### Milestone 8: Testing (Playwright)
 
-- [ ] Install `@playwright/test` (dev dependency) and Chromium (`npx playwright install chromium`)
-- [ ] Add `playwright.config.ts` using `webServer` to build and start the app, add a `test:e2e` script, and gitignore `playwright-report/` and `test-results/`
-- [ ] Move Zod schemas from `src/actions/posts.ts` into `src/lib/validation.ts` (a `"use server"` file can only export async functions, so the schemas cannot be imported by tests)
-- [ ] Write browser-less tests (`tests/validation.spec.ts`) for `createPostSchema` and `addCommentSchema` (valid post, invalid phone, future date, non-ImageKit image URL, empty comment)
+- [x] Install `@playwright/test` (dev dependency) and Chromium (`npx playwright install chromium`)
+- [x] Add `playwright.config.ts` using `webServer` to build and start the app, add a `test:e2e` script, and gitignore `playwright-report/` and `test-results/`
+- [x] Move Zod schemas from `src/actions/posts.ts` into `src/lib/validation.ts` (a `"use server"` file can only export async functions, so the schemas cannot be imported by tests)
+- [x] Write browser-less tests (`tests/validation.spec.ts`) for `createPostSchema` and `addCommentSchema` (valid post, invalid phone, future date, non-ImageKit image URL, empty comment)
 - [ ] Write one E2E test (`tests/e2e/create-post.spec.ts`): sign up → create a post → see it on the home page → add a comment
   - Fake the ImageKit upload with `page.route()` so tests never hit the real ImageKit account
   - Reuse one signed-in session (`storageState`) so tests do not trip the sign-up/post rate limits

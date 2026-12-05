@@ -50,3 +50,8 @@ Tracks major architectural and design choices made during development.
 1. **Separate Neon branches (`main` and `dev`)**: Production data lives on `main`, while local development and previews use a `dev` branch copied from it. Schema experiments and test data can no longer reach real users.
 2. **Versioned migrations instead of `drizzle-kit push`**: Schema changes are generated as SQL files in `drizzle/` and applied with `npm run db:migrate`. This gives a reviewable history in Git and the same repeatable steps for every environment (local, CI, production).
 3. **Baseline marked as applied, not run**: The existing databases were built with `push`, so `0000_baseline.sql` is recorded in `drizzle.__drizzle_migrations` (file hash and journal timestamp) instead of being executed. This avoids "already exists" errors without dropping data, and fresh databases still run the baseline normally.
+
+## Milestone 8: Testing (Playwright)
+
+1. **Playwright for both validation and E2E tests**: One runner covers fast browser-less schema tests and real-browser E2E tests, so there is no second tool (Jest/Vitest) to configure. E2E runs against a production build (`npm run build && npm run start` via `webServer`), one test at a time, because tests share one signed-in user and the app's rate limits.
+2. **Zod schemas in `src/lib/validation.ts`**: A `"use server"` file can only export async functions, so schemas kept inside `src/actions/posts.ts` could not be imported by tests. Schemas now live in a plain module that both Server Actions and tests import. New Server Actions should follow the same pattern.
