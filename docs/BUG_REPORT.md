@@ -23,3 +23,8 @@ Tracks bugs encountered during development, their root cause, and the resolution
 - **Symptom:** The server log showed `⨯ upstream image response failed for https://ik.imagekit.io/e2e/pawfinder/e2e.png 403` while the tests still passed.
 - **Cause:** Earlier E2E posts are saved with a fake ImageKit URL. The `setup` sign-up lands on the home page, and its browser tab had no `page.route()` fakes, so `next/image` made the server fetch that non-existent file from ImageKit.
 - **Resolution:** Moved the fakes into a shared `fakeImageKit(page)` helper (`tests/e2e/fake-imagekit.ts`) and called it in both `auth.setup.ts` and `create-post.spec.ts`.
+
+## 5. `npm run lint` failing locally after a Playwright run
+- **Symptom:** After running the tests, `npm run lint` printed hundreds of errors and warnings from `playwright-report/trace/assets/*.js`.
+- **Cause:** ESLint scanned the generated, minified Playwright HTML report. CI never saw it because the `checks` job has no report folder.
+- **Resolution:** Added `playwright-report/**` and `test-results/**` to `globalIgnores` in `eslint.config.mjs`.

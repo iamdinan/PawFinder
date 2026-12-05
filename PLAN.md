@@ -110,8 +110,8 @@
 - [x] Write one E2E test (`tests/e2e/create-post.spec.ts`): sign up → create a post → see it on the home page → add a comment
   - Fake the ImageKit upload with `page.route()` so tests never hit the real ImageKit account
   - Reuse one signed-in session (`storageState`) so tests do not trip the sign-up/post rate limits
-- [ ] Add a migration drift check to the `checks` job in `ci.yml`: run `npx drizzle-kit generate` and fail if it creates new files in `drizzle/` (catches `schema.ts` changes without a committed migration)
-- [ ] Add a Playwright job to `ci.yml`: start a throwaway Postgres service container, run `npm run db:migrate`, install Chromium, run `npm run test:e2e`, and upload the HTML report as an artifact on failure
+- [x] Add a migration drift check to the `checks` job in `ci.yml`: run `npx drizzle-kit generate` and fail if it creates new files in `drizzle/` (catches `schema.ts` changes without a committed migration)
+- [x] Add a Playwright job to `ci.yml`: start a throwaway Postgres service container, run `npm run db:migrate`, install Chromium, run `npm run test:e2e`, and upload the HTML report as an artifact on failure
 
 ### Milestone 9: Continuous Deployment & Production (Vercel)
 
