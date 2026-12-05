@@ -36,7 +36,7 @@ Overview of PawFinder's current structure, rendering model, and data layer.
   - **Drift check:** runs `npx drizzle-kit generate` and fails if it creates or changes files in `drizzle/` (a `schema.ts` change without a committed migration).
 - **Job `e2e` (`Playwright tests`, runs in parallel):** starts a throwaway `postgres:17` service container → `npm ci` → `npm run db:migrate` → `npx playwright install --with-deps chromium` → `npm run test:e2e`. On failure, `playwright-report/` is uploaded as an artifact (kept 7 days).
 - **Env:** Dummy values for Better Auth and ImageKit in both jobs. `checks` uses a dummy `DATABASE_URL`; `e2e` points it at the service container. Neither job connects to Neon or ImageKit.
-- **Branch protection (GitHub ruleset on `main`):** Changes must go through a PR, the `Type-check, lint, build` check must pass before merging, and deletions and force pushes are blocked.
+- **Branch protection (GitHub ruleset on `main`):** Changes must go through a PR, the `Type-check, lint, build` and `Playwright tests` checks must pass before merging, and deletions and force pushes are blocked.
 
 ## Testing (Playwright)
 

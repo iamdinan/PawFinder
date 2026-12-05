@@ -1,6 +1,6 @@
 # PawFinder - Development Plan
 
-## Current Milestone: 8: Testing (Playwright)
+## Current Milestone: 9: Continuous Deployment & Production (Vercel)
 
 ### Milestone 0: UI-Only Prototype (Completed)
 
@@ -101,7 +101,7 @@
 - [x] Transition from `drizzle-kit push` to versioned SQL migrations (`drizzle-kit generate` + `drizzle-kit migrate`) and commit the baseline `drizzle/` migration folder
 - [x] Add a `db:migrate` script to `package.json`
 
-### Milestone 8: Testing (Playwright)
+### Milestone 8: Testing (Playwright) (Completed)
 
 - [x] Install `@playwright/test` (dev dependency) and Chromium (`npx playwright install chromium`)
 - [x] Add `playwright.config.ts` using `webServer` to build and start the app, add a `test:e2e` script, and gitignore `playwright-report/` and `test-results/`
