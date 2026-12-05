@@ -39,8 +39,13 @@ Overview of PawFinder's current structure, rendering model, and data layer.
 ## Testing (Playwright)
 
 - **Runner:** `npm run test:e2e` (`playwright test`), Chromium only, tests in `tests/`.
+- **Projects:**
+  - `validation`: browser-less schema tests (`tests/validation.spec.ts`).
+  - `setup`: signs up a fresh user and saves the session to `playwright/.auth/user.json` (`tests/e2e/auth.setup.ts`).
+  - `e2e`: runs after `setup`, starts signed in via `storageState` (`tests/e2e/*.spec.ts`).
+- **Fakes:** E2E tests intercept `upload.imagekit.io` and `/_next/image` with `page.route()`, so no request reaches ImageKit. `/api/upload-auth` still runs for real.
 - **Server:** `webServer` runs `npm run build && npm run start` on `http://localhost:3000` (reuses an already-running server locally, never in CI).
-- **Database:** Local runs use the Neon `dev` branch via `.env.local`.
+- **Database:** Local runs use the Neon `dev` branch via `.env.local`, and each run leaves one test user, post, and comment there.
 - **Ignored output:** `playwright-report/`, `test-results/`, and `playwright/.auth/` (saved login session).
 
 ## Database Environments & Migrations
