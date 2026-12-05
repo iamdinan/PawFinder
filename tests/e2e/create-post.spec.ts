@@ -1,28 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-// A 1x1 transparent PNG, used as the "uploaded" photo and as the image the
-// browser is shown, so no real image file or ImageKit request is needed.
-const tinyPng = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
-  "base64"
-);
+import { fakeImageKit, tinyPng } from "./fake-imagekit";
 
 test.beforeEach(async ({ page }) => {
-  // Fake the browser -> ImageKit upload so tests never touch the real account.
-  await page.route("https://upload.imagekit.io/**", (route) =>
-    route.fulfill({
-      json: {
-        fileId: "e2e-file-id",
-        name: "e2e.png",
-        url: "https://ik.imagekit.io/e2e/pawfinder/e2e.png",
-      },
-    })
-  );
-
-  // Serve next/image requests directly, so the server never fetches the fake URL.
-  await page.route("**/_next/image**", (route) =>
-    route.fulfill({ contentType: "image/png", body: tinyPng })
-  );
+  await fakeImageKit(page);
 });
 
 test("create a post, see it on the home page, and comment on it", async ({
