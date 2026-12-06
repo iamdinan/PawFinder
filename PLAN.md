@@ -1,6 +1,6 @@
 # PawFinder - Development Plan
 
-## Current Milestone: 9: Continuous Deployment & Production (Vercel)
+## Current Milestone: None (Milestones 0-9 complete)
 
 ### Milestone 0: UI-Only Prototype (Completed)
 
@@ -113,9 +113,9 @@
 - [x] Add a migration drift check to the `checks` job in `ci.yml`: run `npx drizzle-kit generate` and fail if it creates new files in `drizzle/` (catches `schema.ts` changes without a committed migration)
 - [x] Add a Playwright job to `ci.yml`: start a throwaway Postgres service container, run `npm run db:migrate`, install Chromium, run `npm run test:e2e`, and upload the HTML report as an artifact on failure
 
-### Milestone 9: Continuous Deployment & Production (Vercel)
+### Milestone 9: Continuous Deployment & Production (Vercel) (Completed)
 
-- [ ] Connect the GitHub repo to Vercel with automatic Preview deployments on PRs and Production deployments on `main`
-- [ ] Configure scoped Production and Preview environment variables (`DATABASE_URL`, ImageKit keys, fresh `BETTER_AUTH_SECRET`, and live `BETTER_AUTH_URL`)
-- [ ] Automate `drizzle-kit migrate` on Production deployments
-- [ ] **End-to-End Pipeline Verification:** Open a test PR from `dev` → `main`, verify CI (checks + Playwright) passes and the Vercel Preview URL works, merge to `main`, and smoke-test sign-up, ImageKit upload, commenting, and rate limiting on the live production URL
+- [x] Connect the GitHub repo to Vercel with automatic Preview deployments on PRs and Production deployments on `main`
+- [x] Configure scoped Production and Preview environment variables (`DATABASE_URL`, ImageKit keys, fresh `BETTER_AUTH_SECRET`, and live `BETTER_AUTH_URL`)
+- [x] Automate `drizzle-kit migrate` on Production deployments
+- [x] **End-to-End Pipeline Verification:** Open a test PR from `dev` → `main`, verify CI (checks + Playwright) passes and the Vercel Preview URL works, merge to `main`, and smoke-test sign-up, ImageKit upload, commenting, and rate limiting on the live production URL
