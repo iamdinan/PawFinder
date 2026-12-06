@@ -59,3 +59,8 @@ Tracks major architectural and design choices made during development.
 4. **One fresh user per run, shared via `storageState`**: A `setup` project signs up a unique user once and saves the session; E2E tests reuse it. This avoids clashing emails between runs and keeps tests under the sign-up and post rate limits.
 5. **Throwaway Postgres container for CI E2E tests**: The `e2e` job uses a GitHub Actions `postgres:17` service instead of a Neon branch. Every run starts empty, needs no database secrets in GitHub, leaves no test data behind, and also proves the committed migrations can build the schema from scratch.
 6. **Migration drift check in CI**: `drizzle-kit generate` only compares `schema.ts` with the last snapshot, so running it in CI and failing on any new `drizzle/` files catches schema edits that were never turned into a migration before they reach production.
+
+## Milestone 9: Continuous Deployment & Production (Vercel)
+
+1. **Migrate during the Production build, not by hand**: `scripts/vercel-build.mjs` runs `drizzle-kit migrate` before `next build` when `VERCEL_ENV === "production"`. Schema and code ship together, and a failing migration stops the deploy so the old version keeps serving.
+2. **Guard in a script, not the dashboard**: Vercel has one build command for all environments, so the script checks `VERCEL_ENV`. Preview builds never touch a database, and the logic is versioned in Git.
