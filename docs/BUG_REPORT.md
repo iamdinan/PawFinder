@@ -28,3 +28,8 @@ Tracks bugs encountered during development, their root cause, and the resolution
 - **Symptom:** After running the tests, `npm run lint` printed hundreds of errors and warnings from `playwright-report/trace/assets/*.js`.
 - **Cause:** ESLint scanned the generated, minified Playwright HTML report. CI never saw it because the `checks` job has no report folder.
 - **Resolution:** Added `playwright-report/**` and `test-results/**` to `globalIgnores` in `eslint.config.mjs`.
+
+## 6. E2E sign-up failing with `password authentication failed` locally
+- **Symptom:** `npm run test:e2e` stayed on `/sign-up` and timed out; the server log showed `password authentication failed for user 'neondb_owner'`.
+- **Cause:** The password in the local `DATABASE_URL` (`.env.local`) was no longer accepted by Neon.
+- **Resolution:** Replaced `DATABASE_URL` with the current connection string from the Neon console; all tests passed.
