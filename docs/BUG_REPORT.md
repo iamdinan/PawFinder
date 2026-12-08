@@ -33,3 +33,8 @@ Tracks bugs encountered during development, their root cause, and the resolution
 - **Symptom:** `npm run test:e2e` stayed on `/sign-up` and timed out; the server log showed `password authentication failed for user 'neondb_owner'`.
 - **Cause:** The password in the local `DATABASE_URL` (`.env.local`) was no longer accepted by Neon.
 - **Resolution:** Replaced `DATABASE_URL` with the current connection string from the Neon console; all tests passed.
+
+## 7. CI appearing stuck at `Install Chromium`
+- **Symptom:** The Playwright job on `main` sat on `npx playwright install --with-deps chromium` for over 9 minutes; the PR run had finished that step in 15 seconds.
+- **Cause:** The Ubuntu package mirror used by the GitHub runner was downloading system dependencies very slowly.
+- **Resolution:** Cancelled and re-ran the workflow, which passed. Added `timeout-minutes: 15` to the Playwright job in `.github/workflows/ci.yml` so a hung run fails early.
