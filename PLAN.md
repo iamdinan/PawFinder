@@ -1,6 +1,6 @@
 # PawFinder - Development Plan
 
-## Current Milestone: None (Milestones 0-9 complete)
+## Current Milestone: None (Milestones 0-11 complete)
 
 ### Milestone 0: UI-Only Prototype (Completed)
 
@@ -119,3 +119,71 @@
 - [x] Configure scoped Production and Preview environment variables (`DATABASE_URL`, ImageKit keys, fresh `BETTER_AUTH_SECRET`, and live `BETTER_AUTH_URL`)
 - [x] Automate `drizzle-kit migrate` on Production deployments
 - [x] **End-to-End Pipeline Verification:** Open a test PR from `dev` → `main`, verify CI (checks + Playwright) passes and the Vercel Preview URL works, merge to `main`, and smoke-test sign-up, ImageKit upload, commenting, and rate limiting on the live production URL
+
+### Milestone 10: Landing Page & UI Revamp (Completed)
+
+#### Decisions
+
+- `/` becomes a public marketing landing page; the listings move to `/home`. Signed-in users still see the landing page at `/` (keeps it static).
+- Brand: warm amber/orange primary, warm-tinted neutrals, rose for "Missing", emerald for "Found". All via shadcn CSS tokens in `globals.css`.
+- Fonts: Geist for UI text + Bricolage Grotesque (`next/font/google`, no npm install) for headings.
+- Toasts: add `sonner` via shadcn. Dark mode toggle is skipped (no `next-themes`); `.dark` tokens are kept in sync for later.
+- UI structure: `(auth)` route group with a shared split-panel layout (URLs unchanged); feature components grouped into `components/layout/`, `components/landing/`, and `components/pets/`.
+
+#### 10a: Foundation (theme, fonts, shell)
+
+- [x] Fix the font bug (`--font-sans` referenced itself, so the app fell back to Times New Roman) and add the heading font
+- [x] Replace the neutral palette in `:root` and `.dark` with the brand tokens (plus a `--success` token); bump `--radius` slightly
+- [x] Add Shadcn `skeleton`, `separator`, `avatar`, `dropdown-menu`, `sheet`, and `sonner` (stripped `next-themes` from the generated `sonner.tsx`; `sonner` is the only new package)
+- [x] Build `components/layout/` (`site-header.tsx`, `user-menu.tsx` replacing `navbar-auth.tsx` + `sign-out-button.tsx`, `mobile-nav.tsx`, `site-footer.tsx` with the "Enchanted by Dinan🪄" credit)
+- [x] Mount `<Toaster />` in the root layout
+
+#### 10b: Move listings to `/home`
+
+- [x] Move `src/app/page.tsx` → `src/app/home/page.tsx`
+- [x] Update filter hrefs, Back/Cancel links, post-auth redirects (`/home`; sign-out → `/`), and add `revalidatePath("/home")` in `src/actions/posts.ts`
+- [x] Move pet components into `components/pets/` and fix imports
+- [x] Update E2E tests (`auth.setup.ts`, `create-post.spec.ts`) to expect `/home` and the new account menu
+
+#### 10c: Landing page (`/`)
+
+- [x] Server Component page composed of `components/landing/` sections: Hero (headline, two CTAs, 1–3 pet photo collage with feature chips), Stats strip, How it works, Recent alerts, Features, final sign-up CTA — live data in `<Suspense>`
+- [x] Page-specific `metadata` for `/home`, `/posts/new`, `/sign-in`, and `/sign-up` (title template in the root layout)
+
+#### 10d: Page revamp
+
+- [x] `/home`: page header, link-based segmented filters (instead of `toggle-group`, to stay a Server Component), result count, skeleton grid fallback, friendlier empty state
+- [x] `PetCard`: status badge over the photo, species icon, relative "last seen" time, hover lift/zoom, whole-card link, `sizes` prop
+- [x] `/posts/[id]`: two-column layout (photo + description/sightings | sticky facts + contact card with "Call owner"), sightings timeline with avatars, toasts
+- [x] `/posts/new`: grouped form sections (Pet · Last seen · Contact · Photo), drop-zone style upload
+- [x] `(auth)` group: split layout (brand panel + form card) for `/sign-in` and `/sign-up`
+- [x] Custom `src/app/not-found.tsx`
+
+#### 10e: Verify & document
+
+- [x] `npx tsc --noEmit`, `npm run lint`, `npm run build`, `npm run test:e2e` pass
+- [x] Manual check on mobile and desktop widths in the browser
+- [x] Update `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, and `docs/BUG_REPORT.md`
+
+### Milestone 11: Privacy Policy & Contact (Completed)
+
+#### Decisions
+
+- Contact email: `dinan.mirror@gmail.com` (in `src/lib/site.ts`), shown as `mailto:` links. No contact form, so no new storage, rate limits, or email service.
+- The privacy policy describes only what the app really does: account data (name, email, hashed password), session IP + user agent, rate-limit counters, public post/comment data, photos on ImageKit, hosting on Vercel + Neon, one essential session cookie, no analytics or ads.
+
+#### Tasks
+
+- [x] Add `src/app/privacy/page.tsx` (static Server Component, `metadata`): What we collect · How we use it · What is public · Services we use · Cookies · Keeping and deleting data · Changes · Contact, with a "Last updated" date and an "On this page" sidebar on desktop
+- [x] Add a "Get in touch" contact section (`#contact`) at the end of the landing page with an "Email us" `mailto:` button
+- [x] Footer: add a "Legal & contact" column (Privacy policy, contact email). The planned extra Privacy link in the bottom bar was dropped, since it would repeat the column
+- [x] Sign-up form: add a short Privacy Policy note under the button
+- [x] Remove repeated calls to action:
+  - `/home`: removed the page-level Report button (it duplicated the header's and sat awkwardly beside the intro text at mid widths)
+  - Header Report button: icon-only on phones, hidden on `/`, `/posts/new`, `/sign-in`, and `/sign-up`; Sign in / Sign up hidden on the auth pages (`HeaderAuthLinks`); `MobileNav` follows the same rules
+  - Account menu: dropped "Browse pets" and "Report a missing pet" (already in the header)
+  - `/posts/new`: dropped the "Back to all pets" link (the form's Cancel button does the same)
+  - `/home` empty state: Report button removed; it now offers "Clear filters" only when filters are active
+  - Footer: removed the "Get involved" column (it offered "Create an account" to signed-in users and repeated header actions)
+  - Landing sign-up banner (`FinalCta`): shown only to signed-out visitors
+- [x] Verify (`tsc`, lint, build, `test:e2e`, browser check) and update `docs/ARCHITECTURE.md` and `docs/DECISIONS.md`

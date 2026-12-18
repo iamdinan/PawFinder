@@ -154,11 +154,12 @@ export function ImageUpload({
 
       {value?.url ? (
         <div className="space-y-3">
-          <div className="relative aspect-3/2 w-full max-w-sm overflow-hidden rounded-lg border bg-muted">
+          <div className="relative aspect-3/2 w-full max-w-sm overflow-hidden rounded-xl border bg-muted shadow-sm">
             <Image
               src={value.url}
               alt="Uploaded pet photo preview"
               fill
+              sizes="384px"
               className="object-cover"
             />
           </div>
@@ -195,29 +196,26 @@ export function ImageUpload({
           </div>
         </div>
       ) : (
-        <div className="flex flex-col items-start gap-2 rounded-lg border border-dashed p-4">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={disabled || isUploading}
-            onClick={() => fileInputRef.current?.click()}
-          >
+        <button
+          type="button"
+          disabled={disabled || isUploading}
+          onClick={() => fileInputRef.current?.click()}
+          className="flex w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-input bg-muted/40 px-6 py-10 text-center transition-colors outline-none hover:border-primary/50 hover:bg-accent/40 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-60"
+        >
+          <span className="flex size-12 items-center justify-center rounded-full bg-background text-primary shadow-sm ring-1 ring-foreground/10">
             {isUploading ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                Uploading photo...
-              </>
+              <Loader2 className="size-5 animate-spin" />
             ) : (
-              <>
-                <ImagePlus className="size-4" />
-                Upload Pet Photo
-              </>
+              <ImagePlus className="size-5" />
             )}
-          </Button>
-          <p className="text-xs text-muted-foreground">
-            Upload a clear photo of your pet (JPG, PNG, or WebP, max 3 MB).
-          </p>
-        </div>
+          </span>
+          <span className="text-sm font-medium">
+            {isUploading ? "Uploading photo..." : "Upload Pet Photo"}
+          </span>
+          <span className="text-xs text-muted-foreground">
+            JPG, PNG, or WebP · max 3 MB
+          </span>
+        </button>
       )}
 
       {displayedError && (

@@ -1,34 +1,25 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { headers } from "next/headers";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 
-import { NewPetForm } from "@/components/new-pet-form";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { NewPetForm } from "@/components/pets/new-pet-form";
+import { Skeleton } from "@/components/ui/skeleton";
 import { auth } from "@/lib/auth";
+
+export const metadata: Metadata = {
+  title: "Report a missing pet",
+};
 
 export default function NewPetPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6">
-      <div className="mb-6">
-        <Button
-          variant="ghost"
-          size="sm"
-          nativeButton={false}
-          render={<Link href="/" />}
-        >
-          <ArrowLeft className="size-4" />
-          Back to all pets
-        </Button>
-      </div>
-
+    <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6">
       <Suspense
         fallback={
-          <Card className="p-6 text-sm text-muted-foreground">
-            Loading form...
-          </Card>
+          <Skeleton
+            aria-label="Loading form"
+            className="h-[36rem] rounded-xl"
+          />
         }
       >
         <ProtectedNewPetForm />

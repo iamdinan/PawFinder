@@ -6,9 +6,9 @@ import { desc, eq } from "drizzle-orm";
 import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
 
-import { PetDetailView } from "@/components/pet-detail-view";
+import { PetDetailView } from "@/components/pets/pet-detail-view";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { db } from "@/db";
 import { comments, posts } from "@/db/schema";
 import { auth } from "@/lib/auth";
@@ -17,13 +17,13 @@ export default function PetDetailPage({
   params,
 }: PageProps<"/posts/[id]">) {
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6">
+    <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-6">
         <Button
           variant="ghost"
           size="sm"
           nativeButton={false}
-          render={<Link href="/" />}
+          render={<Link href="/home" />}
         >
           <ArrowLeft className="size-4" />
           Back to all pets
@@ -32,9 +32,13 @@ export default function PetDetailPage({
 
       <Suspense
         fallback={
-          <Card className="p-6 text-sm text-muted-foreground">
-            Loading pet details...
-          </Card>
+          <div
+            aria-label="Loading pet details"
+            className="grid gap-8 lg:grid-cols-[1.35fr_1fr]"
+          >
+            <Skeleton className="aspect-4/3 rounded-2xl" />
+            <Skeleton className="h-80 rounded-xl" />
+          </div>
         }
       >
         <PetDetailContent params={params} />

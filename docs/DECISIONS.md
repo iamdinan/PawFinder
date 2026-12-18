@@ -64,3 +64,20 @@ Tracks major architectural and design choices made during development.
 
 1. **Migrate during the Production build, not by hand**: `scripts/vercel-build.mjs` runs `drizzle-kit migrate` before `next build` when `VERCEL_ENV === "production"`. Schema and code ship together, and a failing migration stops the deploy so the old version keeps serving.
 2. **Guard in a script, not the dashboard**: Vercel has one build command for all environments, so the script checks `VERCEL_ENV`. Preview builds never touch a database, and the logic is versioned in Git.
+
+## Milestone 10: Landing Page & UI Revamp
+
+1. **Landing page at `/`, listings at `/home`**: Visitors first see what PawFinder is and two clear actions (Report, Browse). The landing page is shown to signed-in users too, so its shell stays static. Sign-in and sign-up land on `/home`; sign-out lands on `/`.
+2. **Theme through Shadcn tokens only**: The brand lives in `globals.css` CSS variables (plus one new `--success` token), not in component classes, so every Shadcn primitive picks it up and the `ui/` files stay untouched.
+3. **Feature folders and an `(auth)` route group**: Components are grouped into `layout/`, `landing/`, and `pets/`. The `(auth)` group gives `/sign-in` and `/sign-up` one shared split layout without changing their URLs.
+4. **Filters as links, not `toggle-group`**: `/home` filters stay plain `<Link>`s styled as segmented controls. This keeps `PetListWithFilters` a Server Component and works without JavaScript; Shadcn `toggle-group` would have needed client state and `router.push`.
+5. **`sonner` without `next-themes`**: Shadcn's `sonner.tsx` imports `next-themes`, which is only needed for a dark mode toggle. It was removed from the component and uninstalled, so `sonner` is the only new package.
+6. **Landing data is request-time, not cached**: Landing sections call `connection()` and query inside `<Suspense>` (deduped with React `cache()`). Pet cards show relative times ("3 days ago"), which depend on the current time, and the data changes with every post, so `use cache` would add invalidation work for little gain.
+7. **No repeated calls to action**: Each action appears once per screen. On the landing page the hero owns Report + Browse, "Recent alerts" uses a quiet text link, and the closing banner only invites sign-up. Across the app the header's Report button is the single Report action, hidden where the page already has one (`/`, `/posts/new`) and on the auth pages, where it would only lead back to sign-in. Sign in / Sign up are hidden on the auth pages, the account menu holds only account info and Sign out, and sign-up prompts (the landing banner) are shown only to signed-out visitors. The static footer keeps only links that suit everyone (Explore, Legal & contact).
+
+## Milestone 11: Privacy Policy & Contact
+
+1. **`mailto:` links instead of a contact form**: A form would need storage, spam protection, and an email service. A link to `dinan.mirror@gmail.com` covers the need with no new code paths. The trade-off is that the address is visible to scrapers.
+2. **A policy that describes the real system**: `/privacy` lists exactly what the app stores (account details, session IP + user agent, rate-limit counters, public post and comment data, ImageKit photos) and the services involved (Vercel, Neon, ImageKit). It is written in plain language and is not a lawyer-reviewed document.
+3. **Email in one place (`src/lib/site.ts`)**: The contact section, footer, and privacy page import `CONTACT_EMAIL`, so changing the address is a one-line edit.
+

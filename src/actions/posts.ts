@@ -138,6 +138,7 @@ export async function createPost(
   }
 
   revalidatePath("/");
+  revalidatePath("/home");
   redirect(`/posts/${createdId}`);
 }
 
@@ -196,6 +197,7 @@ export async function markPostAsFound(
   }
 
   revalidatePath("/");
+  revalidatePath("/home");
   revalidatePath(`/posts/${parsedId.data}`);
   return {};
 }
@@ -265,5 +267,6 @@ export async function addComment(
 
   revalidatePath(`/posts/${parsedId.data}`);
   revalidatePath("/");
+  revalidatePath("/home");
   return { success: true };
 }

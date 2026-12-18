@@ -47,7 +47,7 @@ export function SignInForm() {
         return;
       }
 
-      router.push("/");
+      router.push("/home");
       router.refresh();
     } catch {
       setError("Something went wrong. Please try again.");
@@ -57,9 +57,11 @@ export function SignInForm() {
   }
 
   return (
-    <Card className="w-full max-w-md">
-      <CardHeader>
-        <CardTitle>Sign In</CardTitle>
+    <Card className="w-full max-w-md shadow-lg shadow-primary/5">
+      <CardHeader className="space-y-1">
+        <CardTitle className="font-heading text-2xl font-bold">
+          Welcome back
+        </CardTitle>
         <CardDescription>
           Sign in to report a missing pet or post a sighting.
         </CardDescription>
@@ -104,8 +106,13 @@ export function SignInForm() {
           </div>
         </CardContent>
 
-        <CardFooter className="mt-4 flex flex-col gap-3">
-          <Button type="submit" className="w-full" disabled={isPending}>
+        <CardFooter className="mt-4 flex flex-col gap-3 border-t pt-4">
+          <Button
+            type="submit"
+            size="lg"
+            className="w-full"
+            disabled={isPending}
+          >
             {isPending ? "Signing in..." : "Sign In"}
           </Button>
           <p className="text-center text-sm text-muted-foreground">
