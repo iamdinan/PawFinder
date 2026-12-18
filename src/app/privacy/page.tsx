@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/site";
 
@@ -165,9 +164,8 @@ export default function PrivacyPage() {
         <section aria-labelledby="contact">
           <h2 id="contact">Contact</h2>
           <p>
-            Questions about privacy or anything else? Email{" "}
-            <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>, or go back to{" "}
-            <Link href="/home">browsing pets</Link>.
+            For questions about this policy or how your data is handled,
+            email <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
           </p>
         </section>
       </article>

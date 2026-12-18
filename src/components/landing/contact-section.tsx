@@ -1,7 +1,7 @@
 import { Mail } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/site";
+import { CONTACT_MAILTO } from "@/lib/site";
 
 /**
  * Landing page contact block (#contact). A mailto link keeps it simple:
@@ -29,18 +29,16 @@ export function ContactSection() {
             </p>
           </div>
         </div>
-        <div className="flex flex-col items-start gap-1.5 md:items-end">
-          <Button
-            size="lg"
-            variant="outline"
-            nativeButton={false}
-            render={<a href={CONTACT_MAILTO} />}
-          >
-            <Mail className="size-4" />
-            Email us
-          </Button>
-          <span className="text-xs text-muted-foreground">{CONTACT_EMAIL}</span>
-        </div>
+        <Button
+          size="lg"
+          variant="outline"
+          className="self-start md:self-center"
+          nativeButton={false}
+          render={<a href={CONTACT_MAILTO} />}
+        >
+          <Mail className="size-4" />
+          Email us
+        </Button>
       </div>
     </section>
   );

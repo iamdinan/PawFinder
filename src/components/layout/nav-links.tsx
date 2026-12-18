@@ -5,10 +5,8 @@ import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 
-export const NAV_LINKS = [
-  { href: "/home", label: "Browse pets" },
-  { href: "/#how-it-works", label: "How it works" },
-] as const;
+// Main product sections only. Info pages (How it works, Privacy) live in the footer.
+export const NAV_LINKS = [{ href: "/home", label: "Browse pets" }] as const;
 
 /**
  * Desktop navigation links with an active state for the current route.

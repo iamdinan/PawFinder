@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import { Logo } from "@/components/layout/logo";
-import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/site";
 
 const FOOTER_LINKS = [
   {
@@ -13,11 +12,8 @@ const FOOTER_LINKS = [
     ],
   },
   {
-    title: "Legal & contact",
-    links: [
-      { href: "/privacy", label: "Privacy policy" },
-      { href: CONTACT_MAILTO, label: CONTACT_EMAIL },
-    ],
+    title: "Legal",
+    links: [{ href: "/privacy", label: "Privacy policy" }],
   },
 ];
 
@@ -27,7 +23,7 @@ const FOOTER_LINKS = [
 export function SiteFooter() {
   return (
     <footer className="border-t bg-secondary/40">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:grid-cols-[1.4fr_1fr_1.2fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo />
           <p className="max-w-xs text-sm text-muted-foreground">
@@ -59,7 +55,7 @@ export function SiteFooter() {
           <p>
             Enchanted by{" "}
             <a
-              href="https://github.com/iamdinan"
+              href="https://iamdinan.github.io"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"

@@ -49,7 +49,8 @@ Overview of PawFinder's current structure, rendering model, and data layer.
 - **Loading states:** `Skeleton`-based fallbacks (`PetGridSkeleton`, hero/stat skeletons) instead of "Loading…" text.
 - **Motion:** One custom animation (`animate-float`, hero feature chips), turned off under `prefers-reduced-motion`.
 - **One call to action per screen:** The header's Report button (icon-only on phones) is the single Report action on app pages. It is hidden on `/` (the hero has it), `/posts/new` (the form itself), and `/sign-in` + `/sign-up` (signed-out visitors would only be sent back to sign in), and `HeaderAuthLinks` hides Sign in / Sign up on the auth pages. `MobileNav` follows the same rules, and the account menu holds only account info and Sign out. The landing page's sign-up banner (`FinalCta`) renders only for signed-out visitors, and the footer has no account-related links because it is the same for everyone.
-- **Contact:** `ContactSection` (`/#contact`), the footer's "Legal & contact" column, and `/privacy` all read the email from `src/lib/site.ts` and use `mailto:` links (no contact form).
+- **Navigation:** The navbar (`NAV_LINKS` in `nav-links.tsx`, shared by `MobileNav`) lists only main product sections (Browse pets). The footer has Explore (browse filters) and Legal (Privacy policy); "How it works" and "Get in touch" exist only as landing page sections.
+- **Contact:** `ContactSection` (`/#contact`) has an "Email us" `mailto:` button without showing the address; `/privacy` is the only page that prints `CONTACT_EMAIL` (from `src/lib/site.ts`). No contact form.
 
 ## Continuous Integration (`.github/workflows/ci.yml`)
 

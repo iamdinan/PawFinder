@@ -1,6 +1,6 @@
 # PawFinder - Development Plan
 
-## Current Milestone: None (Milestones 0-11 complete)
+## Current Milestone: None (Milestones 0-12 complete)
 
 ### Milestone 0: UI-Only Prototype (Completed)
 
@@ -187,3 +187,19 @@
   - Footer: removed the "Get involved" column (it offered "Create an account" to signed-in users and repeated header actions)
   - Landing sign-up banner (`FinalCta`): shown only to signed-out visitors
 - [x] Verify (`tsc`, lint, build, `test:e2e`, browser check) and update `docs/ARCHITECTURE.md` and `docs/DECISIONS.md`
+
+### Milestone 12: Navigation & Contact Polish (Completed)
+
+#### Decisions
+
+- The navbar holds only main product sections (Browse pets now; Adoption and similar tabs later). "How it works" stays only as a landing page section.
+- The contact email appears only on the privacy page; elsewhere the "Email us" button is enough.
+
+#### Tasks
+
+- [x] Landing "Get in touch": remove the email text under the "Email us" button
+- [x] Footer: drop the email link and rename "Legal & contact" to "Legal" (Privacy policy only)
+- [x] Privacy page Contact section: formal wording, no "go back to browsing pets" link
+- [x] Footer credit: "Dinan" links to `https://iamdinan.github.io`
+- [x] Remove "How it works" from the navbar (a `/how-it-works` page and footer links were tried, then dropped)
+- [x] Verify (`tsc`, lint, browser check) and update `docs/ARCHITECTURE.md` and `docs/DECISIONS.md`
