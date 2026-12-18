@@ -49,7 +49,7 @@ export function SignUpForm() {
         return;
       }
 
-      router.push("/");
+      router.push("/home");
       router.refresh();
     } catch {
       setError("Something went wrong. Please try again.");
@@ -59,9 +59,11 @@ export function SignUpForm() {
   }
 
   return (
-    <Card className="w-full max-w-md">
-      <CardHeader>
-        <CardTitle>Create an Account</CardTitle>
+    <Card className="w-full max-w-md shadow-lg shadow-primary/5">
+      <CardHeader className="space-y-1">
+        <CardTitle className="font-heading text-2xl font-bold">
+          Create an account
+        </CardTitle>
         <CardDescription>
           Join PawFinder to report missing pets and share sightings.
         </CardDescription>
@@ -121,10 +123,25 @@ export function SignUpForm() {
           </div>
         </CardContent>
 
-        <CardFooter className="mt-4 flex flex-col gap-3">
-          <Button type="submit" className="w-full" disabled={isPending}>
+        <CardFooter className="mt-4 flex flex-col gap-3 border-t pt-4">
+          <Button
+            type="submit"
+            size="lg"
+            className="w-full"
+            disabled={isPending}
+          >
             {isPending ? "Creating account..." : "Sign Up"}
           </Button>
+          <p className="text-center text-xs text-muted-foreground">
+            We only use your details to run PawFinder. See our{" "}
+            <Link
+              href="/privacy"
+              className="underline underline-offset-4 hover:text-primary"
+            >
+              Privacy Policy
+            </Link>
+            .
+          </p>
           <p className="text-center text-sm text-muted-foreground">
             Already have an account?{" "}
             <Link

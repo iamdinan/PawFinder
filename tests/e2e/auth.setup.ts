@@ -17,14 +17,17 @@ setup("sign up a test user", async ({ page }) => {
   await page.getByLabel("Name").fill(name);
   await page.getByLabel("Email").fill(`e2e-${runId}@example.com`);
   await page.getByLabel("Password").fill("e2e-password-123");
-  // Scope to the form: the navbar also has a "Sign Up" button-link.
+  // Scope to the form: the header also has a "Sign up" button-link.
   await page
     .locator("form")
     .getByRole("button", { name: "Sign Up" })
     .click();
 
-  await expect(page).toHaveURL("/");
-  await expect(page.getByText(name)).toBeVisible();
+  await expect(page).toHaveURL("/home");
+  // Signed in: the header shows the account menu instead of Sign in / Sign up.
+  await expect(
+    page.getByRole("button", { name: "Open account menu" })
+  ).toBeVisible();
 
   await page.context().storageState({ path: authFile });
 });

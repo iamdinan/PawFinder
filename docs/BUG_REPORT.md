@@ -38,3 +38,29 @@ Tracks bugs encountered during development, their root cause, and the resolution
 - **Symptom:** The Playwright job on `main` sat on `npx playwright install --with-deps chromium` for over 9 minutes; the PR run had finished that step in 15 seconds.
 - **Cause:** The Ubuntu package mirror used by the GitHub runner was downloading system dependencies very slowly.
 - **Resolution:** Cancelled and re-ran the workflow, which passed. Added `timeout-minutes: 15` to the Playwright job in `.github/workflows/ci.yml` so a hung run fails early.
+
+## 8. Whole app rendering in Times New Roman
+- **Symptom:** Every page used a serif fallback font even though Geist was loaded in `src/app/layout.tsx`.
+- **Cause:** `globals.css` had `--font-sans: var(--font-sans);` inside `@theme inline`. The variable pointed at itself, so it was invalid and the browser fell back to its default font.
+- **Resolution:** Pointed it at the `next/font` variable (`--font-sans: var(--font-geist-sans);`).
+
+## 9. `next build` failing with `usePathname()` outside `<Suspense>`
+- **Symptom:** The build failed while prerendering `/posts/[id]`: `Next.js encountered URL data usePathname() in a Client Component outside of <Suspense>`.
+- **Cause:** Under `cacheComponents: true`, the pathname is request data. `NavLinks` (in the root layout's header) read it during prerender with no `<Suspense>` boundary above it.
+- **Resolution:** Wrapped `<NavLinks />` in `<Suspense>` in `SiteHeader`, with `<NavLinkList />` (same links, no active state) as the fallback.
+
+## 10. E2E test failing with a strict-mode heading match
+- **Symptom:** `create-post.spec.ts` failed: `getByRole('heading', { name: petName })` resolved to 2 elements on the new detail page.
+- **Cause:** The redesigned page had both the `h1` (pet name) and an `h2` "About {petName}"; Playwright's name match is a substring match by default.
+- **Resolution:** Renamed the `h2` to "Description", so the pet name appears in one heading only.
+
+## 11. Hero feature chip drawing over the sticky header
+- **Symptom:** When scrolling the landing page, the top hero chip appeared on top of the header.
+- **Cause:** The chips (`z-40`) and the sticky header (`z-40`) shared one stacking context, and the chip came later in the DOM.
+- **Resolution:** Added `isolate` to the hero visual's wrapper so its z-indexes only apply inside it.
+
+
+## 12. Header "Report missing pet" button shorter than other buttons
+- **Symptom:** From the `sm` breakpoint up, the header's Report button rendered as a thin pill (about 22px tall instead of 32px).
+- **Cause:** To make it a square icon on phones, it used `size-8 … sm:size-auto`. `tailwind-merge` treats `size-8` as replacing the button's own `h-8`, so from `sm` up `size-auto` left the height to collapse to the text.
+- **Resolution:** Changed only the width (`w-8 px-0 sm:w-auto sm:px-2.5`), so the button keeps its `h-8` height at every size.

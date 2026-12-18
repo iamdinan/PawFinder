@@ -38,7 +38,7 @@ test("create a post, see it on the home page, and comment on it", async ({
   const postUrl = page.url();
 
   // 4. The post shows up on the home page.
-  await page.goto("/");
+  await page.goto("/home");
   await expect(page.getByText(petName)).toBeVisible();
 
   // 5. Add a comment and see it on the post.

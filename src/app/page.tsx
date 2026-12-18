@@ -1,81 +1,25 @@
-import { Suspense } from "react";
-import { and, desc, eq, type SQL } from "drizzle-orm";
+import { ContactSection } from "@/components/landing/contact-section";
+import { Features } from "@/components/landing/features";
+import { FinalCta } from "@/components/landing/final-cta";
+import { Hero } from "@/components/landing/hero";
+import { HowItWorks } from "@/components/landing/how-it-works";
+import { RecentAlerts } from "@/components/landing/recent-alerts";
+import { StatsStrip } from "@/components/landing/stats-strip";
 
-import {
-  PetListWithFilters,
-  type SpeciesFilter,
-  type StatusFilter,
-} from "@/components/pet-list-with-filters";
-import { Card } from "@/components/ui/card";
-import { db } from "@/db";
-import { posts } from "@/db/schema";
-
-function parseSpeciesFilter(value: string | string[] | undefined): SpeciesFilter {
-  return value === "dog" || value === "cat" ? value : "all";
-}
-
-function parseStatusFilter(value: string | string[] | undefined): StatusFilter {
-  return value === "missing" || value === "found" ? value : "all";
-}
-
-export default function HomePage({ searchParams }: PageProps<"/">) {
+/**
+ * Public landing page. The shell is static; live numbers and recent pets
+ * stream in through Suspense boundaries inside each section.
+ */
+export default function LandingPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
-      <section className="mb-8 space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">
-          Missing &amp; Found Pets
-        </h1>
-        <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-          Browse recent neighborhood alerts for lost cats and dogs. Click any
-          listing to view full details, contact info, and community sightings.
-        </p>
-      </section>
-
-      <Suspense
-        fallback={
-          <Card className="p-6 text-sm text-muted-foreground">
-            Loading pet listings...
-          </Card>
-        }
-      >
-        <PetListSection searchParams={searchParams} />
-      </Suspense>
+    <main>
+      <Hero />
+      <StatsStrip />
+      <HowItWorks />
+      <RecentAlerts />
+      <Features />
+      <FinalCta />
+      <ContactSection />
     </main>
-  );
-}
-
-async function PetListSection({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const params = await searchParams;
-  const speciesFilter = parseSpeciesFilter(params.species);
-  const statusFilter = parseStatusFilter(params.status);
-
-  const conditions: SQL[] = [];
-  if (speciesFilter !== "all") {
-    conditions.push(eq(posts.species, speciesFilter));
-  }
-  if (statusFilter !== "all") {
-    conditions.push(eq(posts.status, statusFilter));
-  }
-
-  const petListings = await db.query.posts.findMany({
-    where: conditions.length > 0 ? and(...conditions) : undefined,
-    orderBy: [desc(posts.createdAt)],
-    with: {
-      comments: {
-        columns: { id: true },
-      },
-    },
-  });
-
-  return (
-    <PetListWithFilters
-      pets={petListings}
-      speciesFilter={speciesFilter}
-      statusFilter={statusFilter}
-    />
   );
 }
